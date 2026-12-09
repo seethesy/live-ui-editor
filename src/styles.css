@@ -1,0 +1,301 @@
+/* live-ui-editor styles. Override any --lue-* variable to match your app. */
+:root {
+  --lue-accent: #2563eb;
+  --lue-accent-text: #ffffff;
+  --lue-danger: #b91c1c;
+  --lue-warning: #9a3412;
+  --lue-ok: #166534;
+  --lue-chrome-bg: #ffffff;
+  --lue-chrome-text: #1f2933;
+  --lue-chrome-border: #d0d7de;
+  --lue-font: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --lue-gap: 16px;
+  --lue-bar-height: 52px;
+  --lue-z: 2147483000;
+}
+
+/* ---- Page grid ---- */
+.lue-page {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--lue-gap);
+}
+.lue-block {
+  grid-column: span var(--lue-span, 12);
+  position: relative;
+  min-width: 0;
+}
+.lue-block-has-text {
+  color: var(--lue-block-text);
+}
+.lue-block-has-background {
+  background: var(--lue-block-background);
+  border-radius: 8px;
+  padding: 16px;
+}
+@media (max-width: 640px) {
+  .lue-block {
+    grid-column: 1 / -1;
+  }
+}
+
+/* ---- Editing ---- */
+html.lue-editing body {
+  padding-top: var(--lue-bar-height);
+}
+.lue-block-editing {
+  outline: 1px dashed color-mix(in srgb, var(--lue-accent) 45%, transparent);
+  outline-offset: 2px;
+  cursor: pointer;
+}
+.lue-block-editing:hover {
+  outline-style: solid;
+}
+.lue-block-selected {
+  z-index: 5;
+  outline: 2px solid var(--lue-accent);
+}
+.lue-block-hidden > :not([data-live-edit-chrome]) {
+  opacity: 0.35;
+}
+.lue-hidden-badge {
+  position: absolute;
+  top: 6px;
+  left: 6px;
+  z-index: 2;
+  font: 600 12px/1.4 var(--lue-font);
+  background: var(--lue-chrome-text);
+  color: var(--lue-chrome-bg);
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+
+.lue-text {
+  cursor: text;
+  border-radius: 2px;
+  text-decoration: underline dotted color-mix(in srgb, var(--lue-accent) 50%, transparent);
+  text-underline-offset: 3px;
+}
+.lue-text:hover,
+.lue-text-active {
+  background: color-mix(in srgb, var(--lue-accent) 14%, transparent);
+  text-decoration-style: solid;
+}
+.lue-text-edited {
+  text-decoration-color: var(--lue-accent);
+}
+.lue-text-stale {
+  text-decoration: underline wavy var(--lue-warning);
+}
+html.lue-editing:not(.lue-previewing) [data-live-text]:not(.lue-text) {
+  outline: 1px dotted var(--lue-accent);
+  cursor: text;
+}
+
+/* ---- Editor chrome ---- */
+[data-live-edit-chrome] {
+  font: 14px/1.4 var(--lue-font);
+  color: var(--lue-chrome-text);
+  text-align: left;
+}
+[data-live-edit-chrome] button,
+[data-live-edit-chrome] select {
+  font: inherit;
+  color: inherit;
+  background: var(--lue-chrome-bg);
+  border: 1px solid var(--lue-chrome-border);
+  border-radius: 6px;
+  padding: 5px 10px;
+  cursor: pointer;
+  min-height: 32px;
+}
+[data-live-edit-chrome] button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+[data-live-edit-chrome] button:focus-visible,
+[data-live-edit-chrome] select:focus-visible,
+[data-live-edit-chrome] textarea:focus-visible {
+  outline: 2px solid var(--lue-accent);
+  outline-offset: 1px;
+}
+[data-live-edit-chrome] .lue-primary {
+  background: var(--lue-accent);
+  border-color: var(--lue-accent);
+  color: var(--lue-accent-text);
+}
+[data-live-edit-chrome] .lue-danger {
+  background: var(--lue-danger);
+  border-color: var(--lue-danger);
+  color: #ffffff;
+}
+[data-live-edit-chrome] .lue-link {
+  border: 0;
+  padding: 0;
+  min-height: 0;
+  background: none;
+  color: var(--lue-accent);
+  text-decoration: underline;
+}
+.lue-warning {
+  color: var(--lue-warning);
+}
+.lue-ok {
+  color: var(--lue-ok);
+}
+.lue-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.lue-start {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: var(--lue-z);
+  box-shadow: 0 4px 16px rgb(0 0 0 / 0.18);
+  font-weight: 600 !important;
+  padding: 10px 16px !important;
+  border-radius: 999px !important;
+}
+
+.lue-bar {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: var(--lue-z);
+  background: var(--lue-chrome-bg);
+  border-bottom: 1px solid var(--lue-chrome-border);
+  box-shadow: 0 2px 10px rgb(0 0 0 / 0.08);
+}
+.lue-bar-main {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: var(--lue-bar-height);
+  padding: 0 16px;
+  flex-wrap: wrap;
+}
+.lue-bar-hint {
+  color: color-mix(in srgb, var(--lue-chrome-text) 70%, transparent);
+}
+.lue-bar-spacer {
+  flex: 1;
+}
+.lue-count {
+  font-weight: 600;
+}
+.lue-confirm {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.lue-notice {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 8px 16px;
+  border-top: 1px solid var(--lue-chrome-border);
+}
+
+.lue-block-toolbar {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  width: max-content;
+  max-width: min(560px, calc(100vw - 32px));
+  z-index: calc(var(--lue-z) - 1);
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 6px;
+  background: var(--lue-chrome-bg);
+  border: 1px solid var(--lue-chrome-border);
+  border-radius: 8px;
+  box-shadow: 0 4px 16px rgb(0 0 0 / 0.14);
+  cursor: default;
+}
+.lue-block-name {
+  font-weight: 600;
+  padding: 0 6px;
+}
+.lue-colors {
+  flex-basis: 100%;
+  display: grid;
+  gap: 6px;
+  padding: 6px;
+}
+.lue-color-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.lue-field {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.lue-field-block {
+  display: grid;
+  gap: 4px;
+}
+.lue-field input[type="color"] {
+  width: 44px;
+  height: 32px;
+  padding: 0;
+  border: 1px solid var(--lue-chrome-border);
+  border-radius: 6px;
+}
+
+.lue-popover {
+  position: fixed;
+  z-index: var(--lue-z);
+  width: min(380px, calc(100vw - 16px));
+  display: grid;
+  gap: 10px;
+  padding: 14px;
+  background: var(--lue-chrome-bg);
+  border: 1px solid var(--lue-chrome-border);
+  border-radius: 10px;
+  box-shadow: 0 10px 30px rgb(0 0 0 / 0.2);
+}
+.lue-popover textarea {
+  font: inherit;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 8px;
+  border: 1px solid var(--lue-chrome-border);
+  border-radius: 6px;
+  resize: vertical;
+}
+.lue-popover textarea[aria-invalid="true"] {
+  border-color: var(--lue-warning);
+}
+.lue-popover p {
+  margin: 4px 0 0;
+}
+.lue-original {
+  font-size: 13px;
+  color: color-mix(in srgb, var(--lue-chrome-text) 75%, transparent);
+}
+.lue-values {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+[data-live-edit-chrome] .lue-chip {
+  border-radius: 999px;
+  padding: 2px 10px;
+  min-height: 26px;
+  background: color-mix(in srgb, var(--lue-accent) 10%, var(--lue-chrome-bg));
+}
+.lue-actions {
+  display: flex;
+  justify-content: flex-end;
+}
